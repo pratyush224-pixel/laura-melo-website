@@ -1,1 +1,580 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soulmap Codes | Laura Melo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #f7f2e6;
+  --green: #344b38;
+  --sage: #dce5c6;
+  --gold: #b69b60;
+  --night: #142735;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--green);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+h1,h2,h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  line-height: 1.15;
+  margin-top: 0;
+}
+h1 { font-size: clamp(48px, 7vw, 90px); }
+h2 { font-size: clamp(36px, 5vw, 52px); }
+h3 { font-size: 29px; }
+a { color: inherit; }
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 5%;
+  position: relative;
+  z-index: 2;
+  flex-wrap: wrap;
+}
+nav a {
+  text-decoration: none;
+  font-size: 14px;
+}
+.nav-links {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+.brand {
+  background: #f7f2e6;
+  color: var(--green);
+  padding: 8px 24px;
+  border-radius: 50px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 25px;
+}
+.hero {
+  min-height: 760px;
+  position: relative;
+  overflow: hidden;
+  background:
+    url('forest.webp') center/cover no-repeat,
+    linear-gradient(110deg,#e9e3ae 0%,#b5c7a5 45%,#294653 55%,#102331 100%);
+}
+.hero-card {
+  position: relative;
+  max-width: 850px;
+  margin: 100px auto 80px;
+  padding: 65px 45px;
+  background: rgba(247,242,230,.92);
+  border-radius: 28px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+.hero-card p {
+  max-width: 620px;
+  margin: 0 auto 28px;
+  font-size: 18px;
+}
+.button {
+  display: inline-block;
+  background: var(--green);
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  padding: 15px 32px;
+  font-size: 15px;
+  transition: .25s;
+}
+.button:hover {
+  background: #58735a;
+  transform: translateY(-2px);
+}
+.hero-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 0 5% 40px;
+}
+.hero-labels a {
+  background: var(--cream);
+  padding: 10px 20px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-size: 13px;
+}
+.hero-labels a:last-child {
+  background: var(--night);
+  color: white;
+}
+section {
+  padding: 85px 6%;
+}
+.container {
+  max-width: 1200px;
+  margin: auto;
+}
+.center { text-align: center; }
+.grid-three {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+}
+.concern {
+  padding: 32px;
+  border-radius: 20px;
+  background: #ebe7d5;
+}
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.clearing {
+  background: linear-gradient(120deg,#dce6ca,#f0e5b3);
+  border-radius: 30px;
+  padding: 55px;
+}
+.clearing-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.free-card {
+  background: rgba(255,255,255,.55);
+  border-radius: 24px;
+  padding: 35px;
+  text-align: center;
+}
+.paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.path {
+  border-radius: 28px;
+  padding: 38px;
+}
+.day {
+  background: linear-gradient(140deg,#e6edcf,#f5e9b9);
+}
+.night {
+  background: linear-gradient(140deg,#203744,#102331);
+  color: #f7f2e6;
+}
+.service {
+  background: rgba(255,255,255,.55);
+  padding: 24px;
+  border-radius: 16px;
+  margin-top: 20px;
+}
+.night .service {
+  background: rgba(255,255,255,.09);
+}
+.service h3 { font-size: 26px; }
+.price {
+  font-size: 24px;
+  font-weight: 600;
+}
+.duration {
+  font-size: 14px;
+  opacity: .85;
+}
+.rate-note {
+  font-size: 12px;
+  text-align: center;
+  margin-top: 24px;
+}
+.step-number {
+  font-family: Georgia, serif;
+  color: var(--gold);
+  font-size: 40px;
+}
+.about {
+  background: linear-gradient(120deg,#e3ebce,#f5e8bc);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 55px;
+  align-items: center;
+}
+.portrait {
+  min-height: 450px;
+  border-radius: 180px 180px 25px 25px;
+  background: #c6d4b0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.credentials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.credentials span {
+  background: rgba(255,255,255,.65);
+  border-radius: 30px;
+  padding: 8px 15px;
+  font-size: 12px;
+}
+.journal {
+  background: var(--night);
+  color: var(--cream);
+}
+.journal-image {
+  height: 220px;
+  border-radius: 18px;
+  background: #294452;
+  display: grid;
+  place-items: center;
+  color: #c4d1d2;
+}
+.disclaimer {
+  max-width: 850px;
+  margin: 55px auto 0;
+  font-size: 12px;
+  text-align: center;
+}
+footer {
+  background: #0d1d28;
+  color: var(--cream);
+  padding: 35px;
+  text-align: center;
+  font-size: 13px;
+}
+@media(max-width: 768px) {
+  nav { justify-content: center; }
+  .hero-card {
+    margin: 60px 20px;
+    padding: 40px 22px;
+  }
+  .hero { min-height: 650px; }
+  section { padding: 55px 5%; }
+  .grid-three,.paths,.about-grid,.clearing-grid {
+    grid-template-columns: 1fr;
+  }
+  .clearing,.path { padding: 28px; }
+  .hero-labels { flex-wrap: wrap; }
+  .portrait { min-height: 350px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero" id="home">
+  <nav>
+    <div class="nav-links">
+      <a href="#day">Day</a>
+      <a href="#about">About me</a>
+    </div>
+
+    <a class="brand" href="#home">Soulmap Codes</a>
+
+    <div class="nav-links">
+      <a href="#night">Night</a>
+      <a href="#journal">Journal</a>
+    </div>
+  </nav>
+
+  <div class="hero-card">
+    <h1>Decide as yourself.</h1>
+
+    <p>
+      I’m Laura, a psychologist. I use your natal chart,
+      your Human Design and clinical hypnosis so you can
+      make more aligned decisions, with clarity and
+      without outside noise.
+    </p>
+
+    <a class="button" href="#decision">
+      Decision Session
+    </a>
+
+    <div style="font-size:14px;margin-top:12px">
+      15 minutes to find the right session for you.
+    </div>
+  </div>
+
+  <div class="hero-labels">
+    <a href="#day">Day · What already shows of you</a>
+    <a href="#night">Night · What you can't see yet</a>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <div class="center">
+      <h2>What may have brought you here</h2>
+      <p>Maybe you don’t need more information.
+      You need to hear yourself better.</p>
+    </div>
+
+    <div class="grid-three" style="margin-top:40px">
+      <article class="concern">
+        <h3>A big decision</h3>
+        <p>A move, a job, a relationship, and you
+        don’t know what your real answer is.</p>
+      </article>
+
+      <article class="concern">
+        <h3>The same pattern</h3>
+        <p>You keep landing in the same place,
+        even though you’ve tried everything from logic.</p>
+      </article>
+
+      <article class="concern">
+        <h3>Too many voices</h3>
+        <p>Everyone has an opinion, and yours gets
+        lost among other people’s expectations.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="decision">
+  <div class="container clearing">
+    <div class="clearing-grid">
+      <div>
+        <p class="eyebrow">The clearing in the forest</p>
+        <h2>Decision Session</h2>
+
+        <p>
+          This is an orientation call only. No readings
+          or clinical work will take place during this
+          session.
+        </p>
+
+        <p>
+          It is simply an opportunity for me to listen,
+          understand where you are in your journey,
+          explore what you are looking for, and recommend
+          the most suitable path using the different tools
+          and approaches I have developed over the years.
+        </p>
+
+        <p>
+          The range of approaches I can recommend may
+          include tarot, chakra cleansing, crystal healing,
+          pendulum work, couples readings, synastry
+          readings, and many other modalities.
+        </p>
+      </div>
+
+      <div class="free-card">
+        <h3>Not sure where to start?</h3>
+        <p>15-minute orientation call</p>
+        <div class="price">Free</div>
+        <p>$0 USD · $0 COP</p>
+
+        <button class="button" type="button"
+          style="border:0;cursor:pointer"
+          onclick="alert('Online booking will be available soon.')">
+          Book your Decision Session
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="offerings">
+  <div class="container">
+    <h2 class="center">Two paths through the forest</h2>
+
+    <div class="paths">
+
+      <article class="path day" id="day">
+        <p class="eyebrow">☀ Day</p>
+        <h2>What already shows of you?</h2>
+        <p>Learn how you work and where you thrive.</p>
+
+        <div class="service">
+          <h3>Natal Chart + Human Design</h3>
+          <p>Who am I and how do I work?</p>
+          <div class="price">$144 USD</div>
+          <div>≈ $502,646 COP</div>
+          <p class="duration">60–75 minutes</p>
+        </div>
+
+        <div class="service">
+          <h3>Astrocartography</h3>
+          <p>Where do I thrive?</p>
+          <div class="price">$144 USD</div>
+          <div>≈ $502,646 COP</div>
+          <p class="duration">60–75 minutes</p>
+        </div>
+      </article>
+
+      <article class="path night" id="night">
+        <p class="eyebrow">☾ Night</p>
+        <h2>What can’t you see yet?</h2>
+        <p>Explore what moves beneath your decisions.</p>
+
+        <div class="service">
+          <h3>Transpersonal Hypnotherapy</h3>
+          <p>Explore what may be holding you back.</p>
+          <div class="price">$222 USD</div>
+          <div>≈ $774,913 COP</div>
+          <p class="duration">90–120 minutes,
+          depending on your case</p>
+        </div>
+
+        <div class="service">
+          <h3>Regression & Inner Child Healing</h3>
+          <p>
+            Past Life Regression<br>
+            Womb and Age Regression<br>
+            Inner Child Healing
+          </p>
+          <div class="price">$222 USD</div>
+          <div>≈ $774,913 COP</div>
+          <p class="duration">90–120 minutes,
+          depending on your case</p>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="rate-note">
+      COP prices are approximate, based on the
+      reference exchange rate of 3,490.60 COP per USD
+      on December 2, 2026. Final conversion may vary.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="center">How it works</h2>
+
+    <div class="grid-three">
+      <div>
+        <div class="step-number">01</div>
+        <h3>Book</h3>
+        <p>Choose your session and your time.</p>
+      </div>
+
+      <div>
+        <div class="step-number">02</div>
+        <h3>Pay</h3>
+        <p>By bank transfer or card.</p>
+      </div>
+
+      <div>
+        <div class="step-number">03</div>
+        <h3>Meet online</h3>
+        <p>By video call, from wherever you are.</p>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      Astrology and Human Design readings are frameworks
+      for reflection, not predictions or psychotherapy.
+      Regression experiences should not be treated as
+      verified historical memories. This service does
+      not replace psychiatric care or emergency services.
+      If your life is at risk, please contact your local
+      emergency services.
+    </p>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+
+    <div class="portrait">
+      <img src="laura.jpg" alt="Laura Melo"
+        onerror="this.style.display='none';this.parentElement.textContent='Laura’s photograph';">
+    </div>
+
+    <div>
+      <p class="eyebrow">About me · Day</p>
+      <h2>Laura, psychologist · Human Design & astrology</h2>
+
+      <p>
+        I’m Laura, a psychologist from Universidad de
+        La Sabana, with a master’s degree in
+        third-generation therapies (ACT and EMDR) and
+        another in project management. I’m trained in
+        clinical hypnosis and have spent three years
+        studying Human Design, which I read alongside
+        the natal chart.
+      </p>
+
+      <p>
+        I’ve traveled to more than 60 countries, and if
+        there’s one thing they taught me, it’s that places
+        move us, but life’s most important decisions are
+        made within. That’s why this site has two halves:
+        the day, to understand what already shows of you,
+        and the night, to explore what you can’t yet see.
+      </p>
+
+      <p>
+        For me, astrology and Human Design are frameworks
+        for reflection, not predictions or therapy.
+        I use them so you can listen to yourself better
+        and decide with more confidence.
+      </p>
+
+      <div class="credentials">
+        <span>Universidad de La Sabana</span>
+        <span>ACT & EMDR</span>
+        <span>Clinical hypnosis</span>
+        <span>3 years of Human Design</span>
+        <span>Spanish · English</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="journal" id="journal">
+  <div class="container">
+    <p class="eyebrow">Journal · Night</p>
+    <h2>Travel journal</h2>
+    <p>Reflections on images and roads traveled.</p>
+
+    <div class="grid-three" style="margin-top:35px">
+      <article>
+        <div class="journal-image">Photo or video</div>
+        <h3 style="margin-top:18px">Coming soon</h3>
+      </article>
+
+      <article>
+        <div class="journal-image">Photo or video</div>
+        <h3 style="margin-top:18px">Coming soon</h3>
+      </article>
+
+      <article>
+        <div class="journal-image">Photo or video</div>
+        <h3 style="margin-top:18px">Coming soon</h3>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Soulmap Codes · Laura Melo</p>
+  <p>Gift card · Instagram</p>
+  <p>© 2026 Soulmap Codes. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
+
